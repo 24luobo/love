@@ -78,6 +78,7 @@
         <!-- 导航栏 -->
         <nav class="nav-tabs">
             <button class="nav-btn active" data-tab="love-message">💌 爱的消息</button>
+            <button class="nav-btn" data-tab="chat">💬 甜蜜对话</button>
             <button class="nav-btn" data-tab="memory">📸 回忆相册</button>
             <button class="nav-btn" data-tab="quotes">💝 爱情语录</button>
             <button class="nav-btn" data-tab="affirmation">🌟 每日表白</button>
@@ -97,11 +98,32 @@
                     </div>
                     <div class="message-display">
                         <div class="love-message" id="love-message-content">
-                            点击上方按钮，发送爱的消息给马金松 ❤️
+                            点击上方按钮，发送爱的消息 ❤️
                         </div>
                     </div>
                     <div class="action-buttons">
                         <button class="send-btn" id="send-message">📤 发送消息</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 甜蜜对话 -->
+            <section id="chat" class="tab-content">
+                <div class="card chat-card">
+                    <h2 class="section-title">💬 和亲爱的甜蜜对话</h2>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-message bot-message">
+                                <div class="avatar-circle bot-avatar">💕</div>
+                                <div class="message-bubble bot-bubble">
+                                    <p>亲爱的，你好呀！💖 今天想和我说什么呢？</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chat-input" placeholder="输入你想说的话..." />
+                            <button class="send-chat-btn" id="send-chat">💝</button>
+                        </div>
                     </div>
                 </div>
             </section>

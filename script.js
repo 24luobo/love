@@ -198,8 +198,8 @@ function initClickHearts() {
 function updateAnniversary() {
     const daysTogether = document.querySelector('#days-together .highlight');
     
-    // 设置恋爱开始日期（可自定义）
-    const startDate = new Date('2023-01-01');
+    // 设置恋爱开始日期（2025年12月8日晚上）
+    const startDate = new Date('2025-12-08');
     const now = new Date();
     const diffTime = now - startDate;
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
@@ -277,6 +277,125 @@ const affirmations = [
 generateBtn.addEventListener('click', () => {
     const randomAffirmation = affirmations[Math.floor(Math.random() * affirmations.length)];
     affirmationCard.innerHTML = `<p class="affirmation-text">${randomAffirmation}</p>`;
+});
+
+// ==================== 甜蜜对话功能 ====================
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const sendChatBtn = document.getElementById('send-chat');
+
+// 智能回复库
+const chatResponses = {
+    greetings: [
+        '哈喽呀~ 我的宝！💖 今天有没有想我呀？',
+        '来啦来啦！你的专属小甜心上线啦 💕',
+        'Hi~ 亲爱的！今天也要元气满满哦 ☀️',
+        '嗷呜~ 终于等到你啦！好想你呀 ❤️'
+    ],
+    love: [
+        '哎哟~ 被表白啦！人家也超爱你的啦 💗',
+        'Mua~ 啵一个！我的心早就被你偷走啦 💘',
+        '爱你爱你！要把你宠成全世界最幸福的人 💕',
+        '哼哼~ 不只是说说而已哦，是要宠你一辈子哒 💍'
+    ],
+    miss: [
+        '呜哇~ 我也在疯狂想你呢！好想钻进你怀里 💭',
+        '想你想你！连做梦都是甜甜的你 ❤️',
+        '好想立刻扑进你怀里！要抱抱要亲亲 😘',
+        '我的思念已经泛滥成河啦~ 你快来接我呀 💖'
+    ],
+    thanks: [
+        '嘿嘿~ 客气啥嘛！为你服务是我的荣幸呀 💝',
+        '不用谢啦！你开心我就超级开心啦 ❤️',
+        '这都是我应该做的呀！谁让你是我的宝贝呢 💕'
+    ],
+    anniversary: [
+        '哇哦~ 我们的爱情已经这么久啦！撒花庆祝 🎉',
+        '还记得那个甜蜜的夜晚吗？想想就脸红心跳呢 💕',
+        '每一天都是爱情的小确幸！要一直幸福下去呀 💖',
+        '已经在一起这么多天啦！爱你越来越多啦 ❤️'
+    ],
+    food: [
+        '🍳 今日份投喂：番茄炒蛋 + 蒜蓉西兰花 + 紫菜蛋花汤~ 营养又美味！',
+        '🍲 推荐！红烧肉配米饭绝绝子！再加个玉米排骨汤润润喉~',
+        '🍝 想吃点不一样的？意大利面走起！配上凯撒沙拉超满足！',
+        '🥗 清爽套餐来啦：凉拌黄瓜 + 清蒸鱼 + 冬瓜海带汤，解腻又健康！',
+        '🍛 咖喱控看这里！咖喱鸡肉饭配凉拌番茄，绝配！',
+        '🥘 想吃辣？麻辣香锅安排！再来杯酸梅汤解辣~',
+        '🍜 简单又美味：牛肉面 + 凉拌黄瓜 + 卤蛋，碳水快乐！',
+        '🥚 懒人福音：蛋炒饭 + 凉拌番茄 + 紫菜汤，快速搞定！',
+        '🍗 周末小放纵：烤鸡翅 + 蔬菜沙拉 + 玉米汁，完美！',
+        '🌮 来点异域风情：墨西哥卷饼 + 烤蔬菜，清新又好吃！'
+    ],
+    default: [
+        '嗯嗯！完全get到！你说的都对！💖',
+        '哇~ 亲爱的好厉害！说得太棒啦 💕',
+        '我也这么觉得呢！果然我们心有灵犀 ❤️',
+        '你怎么这么可爱呀！爱了爱了 💝',
+        '和你聊天好开心呀！感觉时间过得好快 💗',
+        '你就是我生命中最亮的那颗星呀 🌟',
+        '有你在的每一天都是甜甜的 ❤️',
+        '你的每句话我都偷偷记在小本本里啦 💕'
+    ]
+};
+
+function getResponse(message) {
+    const lowerMsg = message.toLowerCase();
+    
+    if (lowerMsg.includes('爱你') || lowerMsg.includes('喜欢你') || lowerMsg.includes('我爱你')) {
+        return chatResponses.love[Math.floor(Math.random() * chatResponses.love.length)];
+    } else if (lowerMsg.includes('想你') || lowerMsg.includes('思念') || lowerMsg.includes('想念')) {
+        return chatResponses.miss[Math.floor(Math.random() * chatResponses.miss.length)];
+    } else if (lowerMsg.includes('谢谢') || lowerMsg.includes('感谢')) {
+        return chatResponses.thanks[Math.floor(Math.random() * chatResponses.thanks.length)];
+    } else if (lowerMsg.includes('纪念日') || lowerMsg.includes('在一起') || lowerMsg.includes('12月8日')) {
+        return chatResponses.anniversary[Math.floor(Math.random() * chatResponses.anniversary.length)];
+    } else if (lowerMsg.includes('吃') || lowerMsg.includes('饭') || lowerMsg.includes('菜') || lowerMsg.includes('菜谱') || lowerMsg.includes('午餐') || lowerMsg.includes('晚餐')) {
+        return chatResponses.food[Math.floor(Math.random() * chatResponses.food.length)];
+    } else if (lowerMsg.includes('你好') || lowerMsg.includes('嗨') || lowerMsg.includes('哈喽') || lowerMsg.includes('hi')) {
+        return chatResponses.greetings[Math.floor(Math.random() * chatResponses.greetings.length)];
+    } else {
+        return chatResponses.default[Math.floor(Math.random() * chatResponses.default.length)];
+    }
+}
+
+function addMessage(text, isUser = false) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `chat-message ${isUser ? 'user-message' : 'bot-message'}`;
+    
+    const avatar = document.createElement('div');
+    avatar.className = `avatar-circle ${isUser ? 'user-avatar' : 'bot-avatar'}`;
+    avatar.textContent = isUser ? '💝' : '💕';
+    
+    const bubble = document.createElement('div');
+    bubble.className = `message-bubble ${isUser ? 'user-bubble' : 'bot-bubble'}`;
+    bubble.innerHTML = `<p>${text}</p>`;
+    
+    messageDiv.appendChild(avatar);
+    messageDiv.appendChild(bubble);
+    chatMessages.appendChild(messageDiv);
+    
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function sendMessage() {
+    const message = chatInput.value.trim();
+    if (!message) return;
+    
+    addMessage(message, true);
+    chatInput.value = '';
+    
+    setTimeout(() => {
+        const response = getResponse(message);
+        addMessage(response, false);
+    }, 800);
+}
+
+sendChatBtn.addEventListener('click', sendMessage);
+chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        sendMessage();
+    }
 });
 
 // ==================== 趣味游戏 ====================
