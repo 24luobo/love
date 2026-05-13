@@ -82,6 +82,7 @@
             <button class="nav-btn" data-tab="memory">📸 回忆相册</button>
             <button class="nav-btn" data-tab="quotes">💝 爱情语录</button>
             <button class="nav-btn" data-tab="affirmation">🌟 每日表白</button>
+            <button class="nav-btn" data-tab="food-wheel">🍽️ 美食转盘</button>
             <button class="nav-btn" data-tab="games">🎮 趣味游戏</button>
         </nav>
 
@@ -207,6 +208,138 @@
                             <li>💗 每一天我都比昨天更爱你</li>
                             <li>💗 你是我生命中最珍贵的礼物</li>
                         </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 美食转盘 -->
+            <section id="food-wheel" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">🍽️ 美食大转盘</h2>
+                    <p class="food-note">💡 温馨提示：马金松不吃香菜哦~</p>
+                    <div class="wheel-container">
+                        <div class="wheel" id="food-wheel-element">
+                            <div class="wheel-center"></div>
+                            <div class="wheel-arrow">🎯</div>
+                        </div>
+                        <div class="wheel-controls">
+                            <button class="spin-btn" id="spin-wheel">🎲 转动转盘</button>
+                            <button class="reset-btn" id="reset-wheel">🔄 重新开始</button>
+                        </div>
+                    </div>
+                    <div class="food-result" id="food-result">
+                        <div class="result-card">
+                            <span class="result-emoji" id="result-emoji">🍴</span>
+                            <h3 class="result-title" id="result-title">点击转盘开始</h3>
+                            <p class="result-desc" id="result-desc">转动转盘，看看今天吃什么！</p>
+                        </div>
+                    </div>
+                    <div class="food-categories">
+                        <h3>🍳 美食分类</h3>
+                        <div class="category-grid">
+                            <div class="category-card">
+                                <span class="category-emoji">🍲</span>
+                                <h4>中式料理</h4>
+                                <p>红烧肉、糖醋排骨、宫保鸡丁...</p>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-emoji">🍝</span>
+                                <h4>西式美食</h4>
+                                <p>意大利面、牛排、披萨...</p>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-emoji">🍜</span>
+                                <h4>面食类</h4>
+                                <p>牛肉面、炸酱面、葱油拌面...</p>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-emoji">🍛</span>
+                                <h4>米饭类</h4>
+                                <p>蛋炒饭、咖喱饭、盖浇饭...</p>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-emoji">🥗</span>
+                                <h4>轻食沙拉</h4>
+                                <p>凯撒沙拉、水果沙拉、蔬菜沙拉...</p>
+                            </div>
+                            <div class="category-card">
+                                <span class="category-emoji">🍢</span>
+                                <h4>小吃零食</h4>
+                                <p>炸鸡、薯条、烤串...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="food-suggestions">
+                        <h3>❤️ 马金松专属推荐</h3>
+                        <div class="suggestion-list">
+                            <div class="suggestion-item">
+                                <span class="suggestion-emoji">🍲</span>
+                                <div class="suggestion-info">
+                                    <h4>红烧肉配米饭</h4>
+                                    <p>肥而不腻的红烧肉，配上香喷喷的米饭，绝配！</p>
+                                </div>
+                            </div>
+                            <div class="suggestion-item">
+                                <span class="suggestion-emoji">🍜</span>
+                                <div class="suggestion-info">
+                                    <h4>番茄鸡蛋面</h4>
+                                    <p>酸甜可口的番茄鸡蛋卤，拌上面条超开胃！</p>
+                                </div>
+                            </div>
+                            <div class="suggestion-item">
+                                <span class="suggestion-emoji">🍝</span>
+                                <div class="suggestion-info">
+                                    <h4>奶油蘑菇意面</h4>
+                                    <p>浓郁的奶油蘑菇酱，裹着劲道的意面~</p>
+                                </div>
+                            </div>
+                            <div class="suggestion-item">
+                                <span class="suggestion-emoji">🍛</span>
+                                <div class="suggestion-info">
+                                    <h4>咖喱鸡肉饭</h4>
+                                    <p>香浓咖喱配上嫩滑鸡肉，一口超满足！</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 美食管理 -->
+                    <div class="food-management">
+                        <div class="management-header">
+                            <h3>📝 美食管理</h3>
+                            <button class="add-food-btn" id="add-food-btn">➕ 添加美食</button>
+                        </div>
+                        <div class="food-list" id="food-list">
+                            <!-- 美食列表将由JS生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 添加/编辑美食弹窗 -->
+                    <div class="modal-overlay" id="food-modal" style="display: none;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3 id="modal-title">添加美食</h3>
+                                <button class="modal-close" id="modal-close">✕</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label>🍽️ 美食名称</label>
+                                    <input type="text" id="food-name" placeholder="输入美食名称">
+                                </div>
+                                <div class="form-group">
+                                    <label>🥢 表情符号</label>
+                                    <input type="text" id="food-emoji" placeholder="输入美食表情（如：🍲）" maxlength="1">
+                                </div>
+                                <div class="form-group">
+                                    <label>📝 美食描述</label>
+                                    <textarea id="food-desc" placeholder="输入美食描述"></textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="modal-cancel" id="modal-cancel">取消</button>
+                                <button class="modal-save" id="modal-save">保存</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>

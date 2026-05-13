@@ -198,8 +198,8 @@ function initClickHearts() {
 function updateAnniversary() {
     const daysTogether = document.querySelector('#days-together .highlight');
     
-    // 设置恋爱开始日期（2025年12月8日晚上）
-    const startDate = new Date('2025-12-08');
+    // 设置恋爱开始日期（2024年12月8日）
+    const startDate = new Date('2024-12-08');
     const now = new Date();
     const diffTime = now - startDate;
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
@@ -617,6 +617,204 @@ function startMemoryGame() {
     });
 }
 
+// ==================== 美食大转盘 ====================
+const foodWheel = document.getElementById('food-wheel-element');
+const spinBtn = document.getElementById('spin-wheel');
+const resetBtn = document.getElementById('reset-wheel');
+const resultEmoji = document.getElementById('result-emoji');
+const resultTitle = document.getElementById('result-title');
+const resultDesc = document.getElementById('result-desc');
+
+// 美食数据（不含香菜）
+let foodItems = [
+    { emoji: '🍲', name: '红烧肉配米饭', desc: '肥而不腻的红烧肉，配上香喷喷的米饭，绝配！' },
+    { emoji: '🍜', name: '番茄鸡蛋面', desc: '酸甜可口的番茄鸡蛋卤，拌上面条超开胃！' },
+    { emoji: '🍝', name: '奶油蘑菇意面', desc: '浓郁的奶油蘑菇酱，裹着劲道的意面~' },
+    { emoji: '🍛', name: '咖喱鸡肉饭', desc: '香浓咖喱配上嫩滑鸡肉，一口超满足！' },
+    { emoji: '🥘', name: '土豆牛腩煲', desc: '软烂入味的牛腩，配上粉糯的土豆~' },
+    { emoji: '🍗', name: '蜜汁鸡翅', desc: '香甜可口的蜜汁鸡翅，外酥里嫩！' },
+    { emoji: '🐟', name: '清蒸鲈鱼', desc: '鲜嫩爽滑的鱼肉，原汁原味超鲜美！' },
+    { emoji: '🥗', name: '凯撒沙拉', desc: '新鲜蔬菜配上凯撒酱，清爽又健康！' },
+    { emoji: '🍕', name: '芝士披萨', desc: '拉丝的芝士配上香浓番茄酱，超满足！' },
+    { emoji: '🌮', name: '墨西哥卷饼', desc: '丰富的馅料配上酥脆的饼皮，超好吃！' },
+    { emoji: '🍣', name: '三文鱼寿司', desc: '新鲜的三文鱼配上醋饭，一口一个！' },
+    { emoji: '🥟', name: '虾仁水饺', desc: '鲜嫩的虾仁馅料，皮薄馅大超鲜美！' },
+    { emoji: '🍤', name: '蒜蓉粉丝蒸虾', desc: '鲜甜的大虾配上蒜蓉粉丝，绝绝子！' },
+    { emoji: '🥔', name: '酸辣土豆丝', desc: '脆爽酸辣的土豆丝，下饭神器！' },
+    { emoji: '🌽', name: '玉米排骨汤', desc: '清甜的玉米配上浓郁的排骨汤，超暖胃！' },
+    { emoji: '🍳', name: '蛋炒饭', desc: '粒粒分明的蛋炒饭，简单又美味！' },
+    { emoji: '🥩', name: '黑椒牛柳', desc: '嫩滑的牛柳配上黑椒汁，超下饭！' },
+    { emoji: '🍅', name: '西红柿炒蛋', desc: '经典的家常菜，酸甜可口超开胃！' },
+    { emoji: '🥚', name: '蟹黄豆腐', desc: '浓郁的蟹黄配上嫩滑豆腐，超鲜美！' },
+    { emoji: '🍠', name: '拔丝红薯', desc: '香甜软糯的红薯，拉丝超有趣！' },
+    { emoji: '🍞', name: '法式吐司', desc: '外酥里嫩的吐司，配上蜂蜜超好吃！' },
+    { emoji: '🥤', name: '水果奶昔', desc: '新鲜水果配上牛奶，清爽又营养！' },
+    { emoji: '🍩', name: '巧克力甜甜圈', desc: '香甜的巧克力配上松软的甜甜圈！' },
+    { emoji: '🍰', name: '提拉米苏', desc: '浓郁的咖啡味配上马斯卡彭芝士，超美味！' }
+];
+
+// 美食管理相关元素
+const foodList = document.getElementById('food-list');
+const addFoodBtn = document.getElementById('add-food-btn');
+const foodModal = document.getElementById('food-modal');
+const modalTitle = document.getElementById('modal-title');
+const modalClose = document.getElementById('modal-close');
+const modalCancel = document.getElementById('modal-cancel');
+const modalSave = document.getElementById('modal-save');
+const foodNameInput = document.getElementById('food-name');
+const foodEmojiInput = document.getElementById('food-emoji');
+const foodDescInput = document.getElementById('food-desc');
+
+let editingIndex = -1;
+
+// 从localStorage加载美食数据
+function loadFoodItems() {
+    const saved = localStorage.getItem('foodItems');
+    if (saved) {
+        foodItems = JSON.parse(saved);
+    }
+}
+
+// 保存美食数据到localStorage
+function saveFoodItems() {
+    localStorage.setItem('foodItems', JSON.stringify(foodItems));
+}
+
+// 渲染美食列表
+function renderFoodList() {
+    foodList.innerHTML = '';
+    
+    foodItems.forEach((item, index) => {
+        const foodItem = document.createElement('div');
+        foodItem.className = 'food-item';
+        foodItem.innerHTML = `
+            <div class="food-item-info">
+                <span class="food-item-emoji">${item.emoji}</span>
+                <div class="food-item-details">
+                    <h4>${item.name}</h4>
+                    <p>${item.desc}</p>
+                </div>
+            </div>
+            <div class="food-item-actions">
+                <button class="food-item-btn edit-btn" onclick="editFood(${index})">✏️ 编辑</button>
+                <button class="food-item-btn delete-btn" onclick="deleteFood(${index})">🗑️ 删除</button>
+            </div>
+        `;
+        foodList.appendChild(foodItem);
+    });
+}
+
+// 添加美食
+function openAddModal() {
+    editingIndex = -1;
+    modalTitle.textContent = '添加美食';
+    foodNameInput.value = '';
+    foodEmojiInput.value = '';
+    foodDescInput.value = '';
+    foodModal.style.display = 'flex';
+}
+
+// 编辑美食
+function editFood(index) {
+    editingIndex = index;
+    const item = foodItems[index];
+    modalTitle.textContent = '编辑美食';
+    foodNameInput.value = item.name;
+    foodEmojiInput.value = item.emoji;
+    foodDescInput.value = item.desc;
+    foodModal.style.display = 'flex';
+}
+
+// 删除美食
+function deleteFood(index) {
+    if (confirm(`确定要删除「${foodItems[index].name}」吗？`)) {
+        foodItems.splice(index, 1);
+        saveFoodItems();
+        renderFoodList();
+        alert('删除成功！');
+    }
+}
+
+// 关闭弹窗
+function closeModal() {
+    foodModal.style.display = 'none';
+}
+
+// 保存美食
+function saveFood() {
+    const name = foodNameInput.value.trim();
+    const emoji = foodEmojiInput.value.trim();
+    const desc = foodDescInput.value.trim();
+    
+    if (!name || !emoji) {
+        alert('请填写美食名称和表情！');
+        return;
+    }
+    
+    if (editingIndex >= 0) {
+        // 编辑现有美食
+        foodItems[editingIndex] = { name, emoji, desc };
+        alert('修改成功！');
+    } else {
+        // 添加新美食
+        foodItems.push({ name, emoji, desc });
+        alert('添加成功！');
+    }
+    
+    saveFoodItems();
+    renderFoodList();
+    closeModal();
+}
+
+// 绑定事件
+addFoodBtn.addEventListener('click', openAddModal);
+modalClose.addEventListener('click', closeModal);
+modalCancel.addEventListener('click', closeModal);
+modalSave.addEventListener('click', saveFood);
+
+// 点击弹窗外部关闭
+foodModal.addEventListener('click', (e) => {
+    if (e.target === foodModal) {
+        closeModal();
+    }
+});
+
+function spinWheel() {
+    if (foodWheel.classList.contains('spinning')) return;
+    
+    spinBtn.disabled = true;
+    foodWheel.classList.add('spinning');
+    
+    // 随机选择一个美食
+    setTimeout(() => {
+        const randomFood = foodItems[Math.floor(Math.random() * foodItems.length)];
+        
+        resultEmoji.textContent = randomFood.emoji;
+        resultTitle.textContent = randomFood.name;
+        resultDesc.textContent = randomFood.desc;
+        
+        // 添加动画效果
+        resultEmoji.style.animation = 'none';
+        setTimeout(() => {
+            resultEmoji.style.animation = 'bounce 0.5s ease';
+        }, 10);
+        
+        foodWheel.classList.remove('spinning');
+        spinBtn.disabled = false;
+    }, 3000);
+}
+
+function resetWheel() {
+    foodWheel.classList.remove('spinning');
+    resultEmoji.textContent = '🍴';
+    resultTitle.textContent = '点击转盘开始';
+    resultDesc.textContent = '转动转盘，看看今天吃什么！';
+    spinBtn.disabled = false;
+}
+
+spinBtn.addEventListener('click', spinWheel);
+resetBtn.addEventListener('click', resetWheel);
+
 // ==================== 页面加载完成后执行 ====================
 document.addEventListener('DOMContentLoaded', () => {
     createHearts();
@@ -628,6 +826,10 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTimeMessage();
     initClickHearts();
     updateAnniversary();
+    
+    // 加载并渲染美食数据
+    loadFoodItems();
+    renderFoodList();
     
     // 随机显示表白
     const randomAffirmation = affirmations[Math.floor(Math.random() * affirmations.length)];
