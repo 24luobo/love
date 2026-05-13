@@ -1,0 +1,21 @@
+{
+    "agent_name": "爱的专属智能助手",
+    "agent_description": "一个专为表达对马金松爱意而创建的智能体",
+    "target_person": "马金松",
+    "relationship": "爱人",
+    "created_date": "2026-05-13",
+    "theme": "love",
+    "colors": {
+        "primary": "#ff6b9d",
+        "secondary": "#c44569",
+        "accent": "#ffc8dd",
+        "background": "#fff5f7"
+    },
+    "features": [
+        "love_messages",
+        "memory_album",
+        "love_quotes",
+        "daily_affirmation",
+        "love_calculator"
+    ]
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 给马金松的专属爱意智能体</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 动态渐变背景 -->
+    
+    <!-- 背景爱心飘落 -->
+    <div class="hearts-container" id="hearts-container"></div>
+    
+    <!-- 星星闪烁效果 -->
+    <div class="stars-container" id="stars-container"></div>
+    
+    <!-- 浮动气泡效果 -->
+    <div class="bubbles-container" id="bubbles-container"></div>
+    
+    <!-- 角落爱心水印 -->
+    <div class="corner-watermark heartbeat">💖</div>
+    <div class="corner-watermark bottom-right pulse-heart">💕</div>
+    
+    <!-- 光标跟随爱心 -->
+    <div class="cursor-heart" id="cursor-heart"></div>
+    
+    <!-- 开机弹窗 -->
+    <div class="popup-overlay" id="popup-overlay">
+        <div class="popup-content" id="popup-content">
+            <div class="popup-heart">💖</div>
+            <h2 class="popup-title">致我最爱的人</h2>
+            <p class="popup-message" id="popup-message"></p>
+            <button class="popup-close" id="popup-close">💝 收下我的爱</button>
+        </div>
+    </div>
+    
+    <!-- 侧边固定想念语录 -->
+    <div class="side-quote" id="side-quote">
+        <div class="side-quote-content">
+            <span class="quote-icon">💭</span>
+            <p id="miss-quote">正在想你...</p>
+        </div>
+    </div>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 顶部标题 -->
+        <header class="header">
+            <div class="to-title">To. 马金松</div>
+            <div class="profile-section">
+                <div class="avatar">💕</div>
+                <div class="profile-info">
+                    <h1 class="title">💕 爱的专属智能助手</h1>
+                    <p class="subtitle">致我最爱的 <span class="name-highlight">你</span></p>
+                    <p class="status">💬 正在想你...</p>
+                </div>
+            </div>
+            <div class="love-badge">❤️ 爱你每一天</div>
+        </header>
+
+        <!-- 纪念日展示 -->
+        <div class="anniversary-section">
+            <div class="anniversary-card">
+                <span class="anniversary-icon">🎂</span>
+                <div class="anniversary-info">
+                    <h3>我们的纪念日</h3>
+                    <p id="days-together">在一起已经 <span class="highlight">0</span> 天了</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间联动文案 -->
+        <div class="time-message" id="time-message">
+            <p id="greeting-text">---</p>
+        </div>
+
+        <!-- 导航栏 -->
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="love-message">💌 爱的消息</button>
+            <button class="nav-btn" data-tab="memory">📸 回忆相册</button>
+            <button class="nav-btn" data-tab="quotes">💝 爱情语录</button>
+            <button class="nav-btn" data-tab="affirmation">🌟 每日表白</button>
+            <button class="nav-btn" data-tab="games">🎮 趣味游戏</button>
+        </nav>
+
+        <!-- 内容区域 -->
+        <main class="content">
+            <!-- 爱的消息 -->
+            <section id="love-message" class="tab-content active">
+                <div class="card">
+                    <h2 class="section-title">💌 给马金松的甜蜜消息</h2>
+                    <div class="message-selector">
+                        <button class="msg-btn" data-type="morning">🌅 早安问候</button>
+                        <button class="msg-btn" data-type="night">🌙 晚安祝福</button>
+                        <button class="msg-btn" data-type="random">💗 随机情话</button>
+                    </div>
+                    <div class="message-display">
+                        <div class="love-message" id="love-message-content">
+                            点击上方按钮，发送爱的消息给马金松 ❤️
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="send-btn" id="send-message">📤 发送消息</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 回忆相册 -->
+            <section id="memory" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">📸 我们的美好回忆</h2>
+                    <div class="memory-grid">
+                        <div class="memory-card">
+                            <div class="memory-icon">💘</div>
+                            <h3>第一次相遇</h3>
+                            <p>还记得我们第一次见面的那一天吗？你的笑容让我心跳加速，那一刻我就知道，你是我要找的人。</p>
+                            <span class="memory-tag">心动</span>
+                        </div>
+                        <div class="memory-card">
+                            <div class="memory-icon">💝</div>
+                            <h3>第一次约会</h3>
+                            <p>我们一起散步、聊天，时间过得好快。那一刻我希望时间能够静止，让我永远陪在你身边。</p>
+                            <span class="memory-tag">甜蜜</span>
+                        </div>
+                        <div class="memory-card">
+                            <div class="memory-icon">💕</div>
+                            <h3>每个重要时刻</h3>
+                            <p>无论是开心还是难过，你都在我身边。谢谢你，马金松，谢谢你成为我的依靠。</p>
+                            <span class="memory-tag">感恩</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 爱情语录 -->
+            <section id="quotes" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">💝 爱情语录</h2>
+                    <div class="quotes-container" id="quotes-container">
+                        <div class="quote-card">
+                            <p class="quote-text">"爱是生命的火焰，没有它，一切变成黑夜。"</p>
+                            <p class="quote-author">—— 罗曼·罗兰</p>
+                        </div>
+                        <div class="quote-card">
+                            <p class="quote-text">"爱不是用眼睛看，而是用心感受。"</p>
+                            <p class="quote-author">—— 莎士比亚</p>
+                        </div>
+                        <div class="quote-card">
+                            <p class="quote-text">"你是我生命中最美的风景，我愿用一生去守护。"</p>
+                            <p class="quote-author">—— 致马金松</p>
+                        </div>
+                        <div class="quote-card">
+                            <p class="quote-text">"遇见你之前，我没想过结婚；遇见你之后，结婚我没想过别人。"</p>
+                            <p class="quote-author">—— 钱钟书</p>
+                        </div>
+                        <div class="quote-card">
+                            <p class="quote-text">"爱你，不是因为你是谁，而是因为和你在一起时我是谁。"</p>
+                            <p class="quote-author">—— 致马金松</p>
+                        </div>
+                        <div class="quote-card">
+                            <p class="quote-text">"最好的爱情是，我们彼此成为更好的人，却依然深爱着对方。"</p>
+                            <p class="quote-author">—— 致马金松</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 每日表白 -->
+            <section id="affirmation" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">🌟 每日表白</h2>
+                    <div class="affirmation-display">
+                        <div class="affirmation-card" id="affirmation-card">
+                            <p class="affirmation-text">点击下方按钮获取今日表白</p>
+                        </div>
+                    </div>
+                    <button class="generate-btn" id="generate-affirmation">🎲 生成今日表白</button>
+                    <div class="affirmation-list">
+                        <h3>更多表白话语：</h3>
+                        <ul>
+                            <li>💗 马金松，你值得被全世界温柔以待</li>
+                            <li>💗 你的爱让我变得更加美好</li>
+                            <li>💗 我为能拥有你这样的爱人而感到骄傲</li>
+                            <li>💗 每一天我都比昨天更爱你</li>
+                            <li>💗 你是我生命中最珍贵的礼物</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 趣味游戏 -->
+            <section id="games" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">🎮 趣味小游戏</h2>
+                    <div class="games-grid">
+                        <div class="game-card" onclick="startGame('catch')">
+                            <div class="game-icon">🎯</div>
+                            <h3>接住爱心</h3>
+                            <p>点击接住掉落的爱心，考验你的反应！</p>
+                        </div>
+                        <div class="game-card" onclick="startGame('memory')">
+                            <div class="game-icon">🧠</div>
+                            <h3>记忆配对</h3>
+                            <p>翻开卡片，找到配对的爱心！</p>
+                        </div>
+                        <div class="game-card" onclick="startGame('click')">
+                            <div class="game-icon">❤️</div>
+                            <h3>点击爱心</h3>
+                            <p>在限定时间内点击更多爱心！</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 游戏区域 -->
+                    <div class="game-area" id="game-area" style="display: none;">
+                        <div class="game-header">
+                            <span class="game-score">得分: <span id="score">0</span></span>
+                            <span class="game-time">时间: <span id="time">30</span>s</span>
+                            <button class="game-back" onclick="endGame()">返回</button>
+                        </div>
+                        <div class="game-content" id="game-content"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部滚动标语 -->
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>💕 马金松，我爱你 💕</span>
+                <span>💗 每一天都在想你 💗</span>
+                <span>❤️ 你是我的唯一 ❤️</span>
+                <span>💝 永远爱你不变 💝</span>
+                <span>🌟 有你真好 🌟</span>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>💕 永远爱你，马金松 💕</p>
+        </footer>
+    </div>
+
+    <!-- 点击爱心效果 -->
+    <div class="click-hearts" id="click-hearts"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
